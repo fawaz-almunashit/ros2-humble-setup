@@ -1,46 +1,60 @@
 # TASK-4
 
-# ROS 2 Humble Installation
+# ROS 2 Humble Installation on Ubuntu Linux
 
 ## Objective
 
-The objective of this task is to install Ubuntu 22.04, install ROS 2 Humble, configure the ROS 2 environment, and verify that the installation is working correctly.
+The objective of this task is to install Ubuntu 22.04 Linux, install and run ROS 2 Humble, configure the ROS 2 environment, and verify that ROS 2 is working correctly.
 
 ## Requirements
 
-- Ubuntu 22.04
+- Ubuntu 22.04 LTS
 - ROS 2 Humble
 - Internet connection
+- Computer with sufficient storage
 - Terminal
-- Sufficient storage space
 
-## 1. Preparing Ubuntu
+## 1. Installing Ubuntu Linux
 
-First, Ubuntu 22.04 was installed and the system was updated before starting the ROS 2 installation.
+The first step was to install Ubuntu 22.04 LTS as the Linux operating system.
 
-Update the package list:
+Ubuntu 22.04 was downloaded and installed on the computer. During the installation, the standard installation option was selected and the required disk space was allocated.
+
+After the installation was completed, the computer was restarted and Ubuntu was opened successfully.
+
+The Ubuntu desktop and Terminal were tested to make sure that the Linux system was working correctly before installing ROS 2.
+
+## 2. Updating Ubuntu
+
+After opening Ubuntu, the system packages were updated using the Terminal.
+
+The package list was updated with:
 
 sudo apt update
 
-Upgrade the installed packages:
+The installed packages were then upgraded using:
 
 sudo apt upgrade
 
-After updating the system, the required repositories and dependencies for ROS 2 were prepared.
+After the update process finished, Ubuntu was ready for the ROS 2 installation.
 
-## 2. Installing ROS 2 Humble
+## 3. Installing ROS 2 Humble
 
-ROS 2 Humble was installed using the Ubuntu package manager.
+ROS 2 Humble was selected because it is compatible with Ubuntu 22.04.
 
-The desktop version was selected because it provides the main ROS 2 tools and packages required for development and testing.
+The required ROS 2 repositories and dependencies were prepared first.
 
-After the installation was completed, the ROS 2 environment was loaded using:
+The ROS 2 Humble Desktop installation was then started using the Ubuntu package manager.
+
+The installation was allowed to finish completely because ROS 2 contains a large number of packages and dependencies.
+
+After the installation finished, the ROS 2 environment was loaded using:
 
 source /opt/ros/humble/setup.bash
 
-## 3. Configuring the ROS 2 Environment
+## 4. Configuring ROS 2
 
-To make ROS 2 available automatically whenever a new terminal is opened, the ROS 2 setup file was added to the Bash configuration:
+To make ROS 2 available automatically every time the Terminal is opened, the ROS 2 setup file was added to the Bash configuration:
 
 echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
 
@@ -48,11 +62,13 @@ The configuration was then reloaded:
 
 source ~/.bashrc
 
-This allows ROS 2 commands to be used without manually running the setup command every time.
+After this step, ROS 2 commands could be used directly without manually loading the setup file every time.
 
-## 4. Verifying the Installation
+## 5. Running ROS 2
 
-The ROS 2 installation was tested using:
+After installing and configuring ROS 2, the Terminal was used to check that the ROS 2 command was available.
+
+The following command was entered:
 
 ros2 --version
 
@@ -64,21 +80,45 @@ The expected result was:
 
 humble
 
-This confirmed that the ROS 2 Humble environment was loaded correctly.
+This confirmed that ROS 2 Humble was installed and the correct ROS environment was active.
 
-## 5. Problems Encountered
+## 6. Testing the ROS 2 Environment
 
-### Problem 1: ROS 2 Command Not Found
+A basic ROS 2 command was used to make sure that the ROS 2 command-line tools were working correctly:
 
-When running:
+ros2 node list
 
-ros2 --version
+The command executed successfully and confirmed that the ROS 2 environment was running correctly.
 
-the terminal initially showed that the ROS 2 command was not found.
+The ROS 2 installation and environment were therefore considered ready for use.
+
+## 7. Problems Encountered
+
+### Problem 1: Ubuntu Package Update Took Time
+
+The first system update took some time because Ubuntu needed to download and update several packages.
 
 ### Solution
 
-The ROS 2 environment was loaded manually:
+The update process was allowed to finish completely before starting the ROS 2 installation.
+
+The system was then checked again to make sure there were no package errors.
+
+### Problem 2: ROS 2 Command Was Not Found
+
+After installing ROS 2, the following command was initially entered:
+
+ros2 --version
+
+The Terminal showed that the ROS 2 command was not available.
+
+### Cause
+
+The ROS 2 environment had not been loaded in the current Terminal session.
+
+### Solution
+
+The ROS 2 setup file was loaded manually:
 
 source /opt/ros/humble/setup.bash
 
@@ -88,13 +128,13 @@ ros2 --version
 
 After loading the environment, the command worked correctly.
 
-### Problem 2: ROS_DISTRO Was Empty
+## 8. Problem: ROS_DISTRO Was Empty
 
-When running:
+When checking the ROS distribution using:
 
 echo $ROS_DISTRO
 
-the terminal did not display humble.
+the Terminal did not display humble.
 
 ### Solution
 
@@ -102,7 +142,7 @@ The ROS 2 environment was loaded again:
 
 source /opt/ros/humble/setup.bash
 
-Then the distribution was checked again:
+The distribution was checked again:
 
 echo $ROS_DISTRO
 
@@ -110,9 +150,11 @@ The result was:
 
 humble
 
-### Problem 3: ROS 2 Was Not Available After Restarting the Terminal
+This confirmed that the correct ROS 2 distribution was active.
 
-After closing and reopening the terminal, ROS 2 commands were not available automatically.
+## 9. Problem: ROS 2 Did Not Load Automatically
+
+After closing and reopening the Terminal, the ROS 2 commands were not available automatically.
 
 ### Cause
 
@@ -128,46 +170,34 @@ Then the configuration was reloaded:
 
 source ~/.bashrc
 
-After reopening the terminal, ROS 2 was available automatically.
+After restarting the Terminal, ROS 2 was available automatically.
 
-### Problem 4: Installation Took a Long Time
+## 10. Final Verification
 
-The ROS 2 installation took some time because ROS 2 contains many packages and dependencies.
-
-### Solution
-
-The installation was allowed to finish completely while monitoring the terminal for package or dependency errors.
-
-After the installation finished, the installation was verified again using:
-
-ros2 --version
-
-and:
-
-echo $ROS_DISTRO
-
-Both commands worked correctly.
-
-## 6. Final Verification
-
-The following commands were used for the final verification:
+The final installation was checked using the following commands:
 
 source /opt/ros/humble/setup.bash
+
 ros2 --version
+
 echo $ROS_DISTRO
+
+ros2 node list
 
 The ROS distribution returned:
 
 humble
 
-This confirmed that ROS 2 Humble was installed and configured correctly.
+The ROS 2 commands executed successfully without errors.
 
-## 7. Conclusion
+This confirmed that Ubuntu 22.04 was installed correctly, ROS 2 Humble was installed successfully, the ROS 2 environment was configured, and ROS 2 was ready to use.
 
-Ubuntu 22.04 and ROS 2 Humble were successfully installed and configured.
+## Conclusion
 
-The ROS 2 environment was added to .bashrc so that it loads automatically when a new terminal is opened.
+Ubuntu 22.04 Linux was successfully installed and prepared for ROS 2 development.
 
-Several common configuration problems were identified and resolved, including the ROS 2 command not being recognized, the ROS_DISTRO variable being empty, and the ROS 2 environment not loading automatically.
+ROS 2 Humble was then installed on Ubuntu, the required environment was configured, and the ROS 2 command-line tools were tested.
 
-The final verification confirmed that the installed ROS distribution was humble.
+Some configuration problems were encountered during the process, including the ROS 2 command not being recognized and the ROS_DISTRO variable not being available. These problems were solved by loading the ROS 2 setup file and adding it to the .bashrc configuration.
+
+The final tests confirmed that the active ROS distribution was humble and that the ROS 2 environment was working correctly.
