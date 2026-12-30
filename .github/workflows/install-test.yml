@@ -1,0 +1,24 @@
+name: Install test
+
+on:
+  push:
+    paths: ["scripts/**", ".github/workflows/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu-22-04:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint the scripts
+        run: shellcheck scripts/*.sh
+      - name: Install ROS 2 Humble on a clean machine
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: ./scripts/install_ros2_humble.sh
+      - name: Pass a message between two nodes
+        run: ./scripts/verify_ros2.sh
