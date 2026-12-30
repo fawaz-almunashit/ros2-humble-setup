@@ -52,9 +52,14 @@ talker=$!
 trap 'kill "$talker" 2> /dev/null || true; pkill -f demo_nodes_cpp/talker 2> /dev/null || true' EXIT
 
 if message=$(timeout 30 ros2 topic echo --once /chatter std_msgs/msg/String); then
+  echo "OK    received from the talker node: $(head -n 1 <<< "$message")"
+else
+  echo "FAIL  no message arrived on /chatter within 30 seconds" >&2
+  exit 1
+fi
 ```
 
-- One message proves the whole chain: the environment, the build of the C++ node, discovery of nodes on the network and the delivery of messages.
+- One message proves the whole chain: the environment, the node, how nodes find each other, and the delivery of messages.
 - `trap` stops the talker in every case, also when the check fails.
 - The exit code lets other scripts and GitHub Actions use the result.
 
