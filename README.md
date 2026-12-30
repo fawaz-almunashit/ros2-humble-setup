@@ -33,6 +33,31 @@ GitHub Actions runs both scripts on a clean Ubuntu 22.04 machine each time they 
 
 The steps follow the [official installation guide](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html).
 
+## How the check works
+
+An installation can finish without errors and still not work. [`verify_ros2.sh`](scripts/verify_ros2.sh) therefore starts a real node and waits for a real message:
+
+```mermaid
+flowchart LR
+    A[talker node<br>demo_nodes_cpp] -->|publishes std_msgs/String| B([topic /chatter])
+    B -->|subscribes| C[ros2 topic echo --once]
+    C --> D{message within<br>30 seconds?}
+    D -->|yes| E[exit code 0]
+    D -->|no| F[exit code 1]
+```
+
+```bash
+ros2 run demo_nodes_cpp talker > /dev/null 2>&1 &
+talker=$!
+trap 'kill "$talker" 2> /dev/null || true; pkill -f demo_nodes_cpp/talker 2> /dev/null || true' EXIT
+
+if message=$(timeout 30 ros2 topic echo --once /chatter std_msgs/msg/String); then
+```
+
+- One message proves the whole chain: the environment, the build of the C++ node, discovery of nodes on the network and the delivery of messages.
+- `trap` stops the talker in every case, also when the check fails.
+- The exit code lets other scripts and GitHub Actions use the result.
+
 ## Check it by hand
 
 Terminal 1:
